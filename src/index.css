@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Noto+Sans+Georgian:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 140 30% 5%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 138 50% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 38 33% 95%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 50 10% 45%;
+    --muted-foreground: 50 10% 45%;
+    --accent: 140 30% 12%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 100% / 0.12;
+    --input: 0 0% 100% / 0.05;
+    --ring: 138 50% 48%;
+    --radius: 0.625rem;
+
+    /* AgroSmart brand tokens */
+    --agro-bg-dark: #0A1A0F;
+    --agro-bg-mid: #132A18;
+    --agro-bg-light: #F7F4EF;
+    --agro-bg-card: #FFFFFF;
+    --agro-green: #3DB85C;
+    --agro-green-dark: #2A9147;
+    --agro-text-light: #FFFFFF;
+    --agro-text-dark: #1A1A1A;
+    --agro-text-muted: #7A7A6E;
+    --agro-divider: rgba(255,255,255,0.08);
+    --agro-footer: #060E08;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'DM Sans', 'Noto Sans Georgian', sans-serif;
+    background: var(--agro-bg-dark);
+    color: var(--agro-text-light);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Playfair Display', 'Noto Sans Georgian', serif;
+  }
+  .font-body {
+    font-family: 'DM Sans', 'Noto Sans Georgian', sans-serif;
+  }
+  .font-georgian {
+    font-family: 'Noto Sans Georgian', 'DM Sans', sans-serif;
+  }
+
+  .bg-dark {
+    background-color: var(--agro-bg-dark);
+  }
+  .bg-mid {
+    background-color: var(--agro-bg-mid);
+  }
+  .bg-light {
+    background-color: var(--agro-bg-light);
+  }
+  .bg-footer {
+    background-color: var(--agro-footer);
+  }
+  .bg-brand {
+    background-color: var(--agro-green);
+  }
+  .bg-brand-dark {
+    background-color: var(--agro-green-dark);
+  }
+  .text-brand {
+    color: var(--agro-green);
+  }
+  .text-light {
+    color: var(--agro-text-light);
+  }
+  .text-dark {
+    color: var(--agro-text-dark);
+  }
+  .text-body-muted {
+    color: var(--agro-text-muted);
+  }
+  .border-brand {
+    border-color: var(--agro-green);
+  }
+
+  .grain-overlay {
+    position: relative;
+  }
+  .grain-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center font-body font-medium transition-all duration-300;
+    background-color: var(--agro-green);
+    color: white;
+    border-radius: 12px;
+  }
+  .btn-primary:hover {
+    background-color: var(--agro-green-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(61, 184, 92, 0.3);
+  }
+
+  .btn-outline-brand {
+    @apply inline-flex items-center justify-center font-body font-medium transition-all duration-300;
+    background: transparent;
+    color: var(--agro-green);
+    border: 1px solid var(--agro-green);
+    border-radius: 12px;
+  }
+  .btn-outline-brand:hover {
+    background: rgba(61, 184, 92, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .section-label {
+    @apply font-body text-[11px] font-medium uppercase tracking-[4px];
+    color: var(--agro-green);
+  }
+
+  .input-field {
+    @apply w-full font-body text-base transition-all duration-300 outline-none;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 16px 20px;
+    color: white;
+  }
+  .input-field::placeholder {
+    color: rgba(255,255,255,0.3);
+  }
+  .input-field:focus {
+    border-color: var(--agro-green);
+    box-shadow: 0 0 0 3px rgba(61, 184, 92, 0.15);
+  }
+  .input-field option {
+    background: #1a2e1f;
+    color: white;
+  }
+
+  /* Scroll animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  .reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .reveal-scale {
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  .reveal-scale.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes flow-dash {
+  to { stroke-dashoffset: -42; }
+}
+@keyframes flow-dash-v {
+  to { stroke-dashoffset: -42; }
+}
+@keyframes node-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.animate-flow-line {
+  animation: flow-dash 3s linear infinite;
+}
+.animate-flow-line-v {
+  animation: flow-dash-v 3s linear infinite;
+}
+
+@keyframes float-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounce-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+@keyframes fade-in-nav {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes word-slide-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
