@@ -33,11 +33,8 @@ export default function Navbar() {
       >
         <div className="max-w-[1400px] mx-auto h-full flex items-center justify-between px-6 lg:px-12">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2">
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-              <path d="M14 2C14 2 6 8 6 16c0 5.5 3.6 10 8 10s8-4.5 8-10c0-8-8-14-8-14z" fill="#3DB85C" opacity="0.9"/>
-              <path d="M14 10v14M10 18c2-2 6-2 8 0" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-            </svg>
+          <a href="#" className="flex items-center gap-0.5">
+            <img src="/favicon.ico" alt="AgroSmart Logo" width={56} height={56} style={{ objectFit: 'contain' }} />
             <span className="font-display text-[22px] text-light">AgroSmart</span>
           </a>
 
